@@ -11,6 +11,24 @@ parse('hsla(12 10% 50% / .3)')
 // { space: 'hsl', values: [12, 10, 50], alpha: 0.3 }
 ```
 
+## Reading the result
+
+Named colors and hex strings produce RGB values, just like `rgb()` and
+`rgba()`. RGB channels use the 0–255 scale. Alpha is separate from
+`values`, uses the 0–1 scale, and defaults to 1. Other color spaces keep
+their own channel units, as in the HSL example above.
+
+```js
+parse('red')
+// { space: 'rgb', values: [255, 0, 0], alpha: 1 }
+
+parse('#0f08')
+// { space: 'rgb', values: [0, 255, 0], alpha: 0.5333333333333333 }
+
+parse('rgba(12, 34, 56, 0.5)')
+// { space: 'rgb', values: [12, 34, 56], alpha: 0.5 }
+```
+
 ## Parsed strings
 
 * [x] Color keywords: `red`, `green` etc., see [color-name](https://ghub.io/color-name)
